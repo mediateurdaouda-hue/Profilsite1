@@ -1,8 +1,4 @@
--- ============================================================
---  PROFILSITE — SCHÉMA COMPLET DE LA BASE DE DONNÉES
---  Compatible MySQL 5.7+
---  Importer via : phpMyAdmin > Importer > schema.sql
--- ============================================================
+
 
 CREATE DATABASE IF NOT EXISTS profilsite
     CHARACTER SET utf8mb4
@@ -10,10 +6,9 @@ CREATE DATABASE IF NOT EXISTS profilsite
 
 USE profilsite;
 
--- ------------------------------------------------------------
--- Table : themes
+ --Table : themes
 -- Stocke les 4 thèmes visuels disponibles pour les mini-sites
--- ------------------------------------------------------------
+
 CREATE TABLE themes (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     nom     VARCHAR(50) NOT NULL,
@@ -27,10 +22,10 @@ INSERT INTO themes (nom, classe, couleur) VALUES
     ('Dégradé',  'theme-gradient', '#764ba2'),
     ('Minimal',  'theme-minimal',  '#374151');
 
--- ------------------------------------------------------------
+
 -- Table : users
 -- Compte utilisateur (authentification)
--- ------------------------------------------------------------
+
 CREATE TABLE users (
     id         INT AUTO_INCREMENT PRIMARY KEY,
     username   VARCHAR(50)  NOT NULL UNIQUE,  -- sert d'URL slug
@@ -39,10 +34,10 @@ CREATE TABLE users (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- ------------------------------------------------------------
+
 -- Table : profiles
 -- Informations publiques affichées sur le mini-site
--- ------------------------------------------------------------
+
 CREATE TABLE profiles (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     user_id      INT          NOT NULL UNIQUE,
@@ -62,10 +57,8 @@ CREATE TABLE profiles (
     FOREIGN KEY (theme_id) REFERENCES themes(id) ON DELETE SET NULL
 );
 
--- ------------------------------------------------------------
 -- Table : projects
 -- Projets ajoutés par l'utilisateur (portfolio)
--- ------------------------------------------------------------
 CREATE TABLE projects (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     user_id     INT          NOT NULL,
@@ -76,10 +69,8 @@ CREATE TABLE projects (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- ------------------------------------------------------------
 -- Table : sites
 -- Mini-site généré automatiquement à l'inscription
--- ------------------------------------------------------------
 CREATE TABLE sites (
     id         INT AUTO_INCREMENT PRIMARY KEY,
     user_id    INT         NOT NULL UNIQUE,
@@ -90,10 +81,8 @@ CREATE TABLE sites (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- ------------------------------------------------------------
 -- Données de démonstration
 -- Compte test : jean@exemple.com / password
--- ------------------------------------------------------------
 INSERT INTO users (username, email, password) VALUES
     ('jean_dupont', 'jean@exemple.com',
      '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');

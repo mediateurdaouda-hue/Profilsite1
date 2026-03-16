@@ -1,0 +1,161 @@
+/* ============================================================
+   admin/css/admin.css
+   Styles pour l'espace administration ProfilSite
+   ============================================================ */
+
+/* ── LOGIN ── */
+.admin-login-body {
+    background: linear-gradient(135deg, #1e3a5f, #FF641E);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    animation: slideUp .5s ease forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.admin-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e3a5f;
+}
+
+.admin-logo span {
+    color: #FF641E;
+}
+
+.btn-admin {
+    background: #FF641E;
+    border: none;
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    transition: background .2s;
+}
+
+.btn-admin:hover {
+    background: #e55a1a;
+    color: #fff;
+}
+
+/* ── DASHBOARD ── */
+.admin-nav {
+    background: linear-gradient(135deg, #1e3a5f, #2d5a8e);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-nav .brand {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.admin-nav .brand span {
+    color: #FF641E;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-left: 4px solid #FF641E;
+    transition: transform .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1e3a5f;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: .9rem;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #FF641E;
+    margin-bottom: 20px;
+}
+
+.msg-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+    border-left: 4px solid #e2e8f0;
+    transition: all .2s;
+}
+
+.msg-card.non-lu {
+    border-left-color: #FF641E;
+    background: #fff8f5;
+}
+
+.msg-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.badge-nonlu {
+    background: #FF641E;
+    color: #fff;
+    font-size: .7rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.tab-btn {
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all .2s;
+    border: none;
+}
+
+.tab-btn.active {
+    background: #FF641E;
+    color: #fff;
+}
+
+.tab-btn:not(.active) {
+    background: #fff;
+    color: #64748b;
+}
+
+.tab-btn:not(.active):hover {
+    background: #f1f5f9;
+}

@@ -1,7 +1,5 @@
 <?php
-// ============================================================
 //  BACKEND — TABLEAU DE BORD UTILISATEUR
-// ============================================================
 
 require_once __DIR__ . '/config.php';
 requireLogin(); // Protège la page : redirige si non connecté
@@ -32,9 +30,7 @@ $stmt = $db->prepare('SELECT * FROM projects WHERE user_id = ? ORDER BY created_
 $stmt->execute([$userId]);
 $projets = $stmt->fetchAll();
 
-// ============================================================
 //  TRAITEMENT DES ACTIONS POST
-// ============================================================
 
 $action = $_POST['action'] ?? '';
 

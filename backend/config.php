@@ -5,12 +5,11 @@
 // --- Paramètres de connexion à la base de données ---
 define('DB_HOST',    'localhost');
 define('DB_NAME',    'profilsite');
-define('DB_USER',    'root');       // Modifier selon votre config WAMP/XAMPP
-define('DB_PASS',    '');           // Mot de passe MySQL (vide par défaut sur WAMP)
+define('DB_USER',    'root');       
+define('DB_PASS',    '');        
 define('DB_CHARSET', 'utf8mb4');
 
 // --- URL de base de l'application ---
-// Adapter selon votre serveur local ou hébergement
 define('APP_URL',    'http://localhost/profilsite');
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
 define('UPLOAD_URL', APP_URL . '/uploads/');

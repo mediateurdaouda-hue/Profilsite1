@@ -1,8 +1,7 @@
 <?php
-/* ============================================================
+/* 
    backend/personnaliser.php
-   Rôle : charger les données layout et afficher la page personnaliser
-   ============================================================ */
+   Rôle : charger les données layout et afficher la page personnaliser*/
 
 require_once __DIR__ . '/config.php';
 requireLogin();

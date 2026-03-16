@@ -17,12 +17,49 @@
     <!-- Styles personnalisés -->
     <link rel="stylesheet" href="css/style.css"/>
 </head>
-<body>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const card = document.querySelector('.auth-card');
+    document.getElementById('formContact').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn  = this.querySelector('[type="submit"]');
+        const orig = btn.innerHTML;
+        const form = this;
 
+        btn.disabled  = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Envoi...';
+
+        const data = new FormData(form);
+
+        fetch('http://localhost/profilsite/backend/contact.php', {
+            method: 'POST',
+            body: data
+        })
+        .then(res => res.json())
+        .then(result => {
+            if (result.succes) {
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> Message envoyé !';
+                btn.classList.replace('btn-primary', 'btn-success');
+                form.reset();
+            } else {
+                btn.disabled  = false;
+                btn.innerHTML = orig;
+                alert(result.message);
+            }
+        })
+        .catch(err => {
+            btn.disabled  = false;
+            btn.innerHTML = orig;
+            alert('Erreur : ' + err);
+        });
+    });
+});
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+<body>
+
 <!--BARRE DE NAVIGATION -->
 <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
     <div class="container">
@@ -37,21 +74,25 @@ document.addEventListener('DOMContentLoaded', function() {
             <i class="bi bi-list fs-2"></i>
         </button>
 
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav mx-auto gap-lg-1">
-                <li class="nav-item">
-                    <a class="nav-link px-3" href="#fonctionnalites">Fonctionnalités</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3" href="#templates">Templates</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3" href="#comment">Comment ça marche</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3" href="#contact">Contact</a>
-                </li>
-            </ul>
+        <ul class="navbar-nav mx-auto gap-lg-1">
+
+    <li class="nav-item">
+        <a class="nav-link px-3" href="#accueil">Accueil</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link px-3" href="#fonctionnalites">Fonctionnalités</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link px-3" href="#comment">Comment ça marche</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link px-3" href="#contact">Contact</a>
+    </li>
+
+</ul>
             <div class="d-flex gap-2 mt-3 mt-lg-0">
                 <a href="login.php"    class="btn btn-outline-primary btn-sm px-4">Connexion</a>
                 <a href="register.php" class="btn btn-outline-primary btn-sm px-4">S'inscrire</a>
@@ -109,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function() {
            <div class="col-md-6 col-lg-4">
     <div class="feature-card h-100">
         <span class="feature-icon">
-            <span class="material-icons" style="font-size:40px; color:#6C63FF;">rocket_launch</span>
+            <span class="material-icons" style="font-size:40px; color:#FF641E;">rocket_launch</span>
         </span>
         <h5 class="fw-bold mb-2">Création instantanée</h5>
         <p class="text-muted small mb-0">
@@ -135,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="col-md-6 col-lg-4">
     <div class="feature-card h-100">
         <span class="feature-icon">
-            <span class="material-icons" style="font-size:40px; color:#00C851;">work</span>
+            <span class="material-icons" style="font-size:40px; color:#FF641E;">work</span>
         </span>
         <h5 class="fw-bold mb-2">Portfolio de projets</h5>
         <p class="text-muted small mb-0">
@@ -148,82 +189,100 @@ document.addEventListener('DOMContentLoaded', function() {
 
     </div>
 </section>
+<!-- SECTION CAROUSEL PUB -->
+<section id="pub" style="padding:50px 0; background:#f8fafc;">
+    <div class="container-fluid px-4 px-lg-5">
 
-<!--SECTION TEMPLATES-->
-<section class="py-section bg-light-ps" id="templates">
-    <div class="container">
-
+        <!-- Titre section -->
         <div class="text-center mb-5">
-            <span class="section-tag">Templates</span>
-            <h2 class="fw-bold font-display mt-3 mb-2">Choisissez votre style</h2>
-            <p class="text-muted">4 thèmes pour mettre en valeur votre profil</p>
+            <h2 class="fw-bold font-display mt-3 mb-2">GENERATEUR DE SITE WEB AVEC UN NOM DE DOMAINE DE VOTRE CHOIX </h2>
+            <p class="text-muted">Des extensions  .bf , .com , .net , .org</p>
         </div>
 
-        <div class="row g-4 justify-content-center">
+        <div id="carouselPub" class="carousel slide rounded-4 overflow-hidden"
+             data-bs-ride="carousel" data-bs-interval="4000"
+             style="border: 1px solid #e2e8f0; box-shadow: 0 20px 60px rgba(0,0,0,0.1); background:#fff;">
 
-            <!-- Thème Sombre -->
-            <div class="col-6 col-md-3">
-                <div class="template-card active">
-                    <div class="tpl-preview" style="background:#0D0D1A;">
-                        <div class="tpl-dot" style="background:linear-gradient(135deg,#6C63FF,#FF6584);"></div>
-                        <div class="tpl-line" style="background:rgba(255,255,255,0.2);"></div>
-                        <div class="tpl-line w-75" style="background:rgba(255,255,255,0.1);"></div>
+            <!-- Indicateurs -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselPub" data-bs-slide-to="0" class="active" style="background:#FF641E;"></button>
+                <button type="button" data-bs-target="#carouselPub" data-bs-slide-to="1" style="background:#FF641E;"></button>
+                <button type="button" data-bs-target="#carouselPub" data-bs-slide-to="2" style="background:#FF641E;"></button>
+                <button type="button" data-bs-target="#carouselPub" data-bs-slide-to="3" style="background:#FF641E;"></button>
+            </div>
+
+            <!-- Images -->
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="d-flex align-items-center gap-5 p-5" style="min-height:580px;">
+                        <img src="images/WhatsApp Image 2026-03-14 at 12.48.35.jpeg" alt="Pub 1"
+                             style="width:50%; height:500px; object-fit:cover; border-radius:12px; flex-shrink:0;"/>
+                        <div>
+                            <h2 class="fw-bold mb-3" style="color:#1e3a5f; font-size:2.2rem; line-height:1.3;">
+                                Le domaine .bf : L'identitité numérique du Burkina Faso
+                            </h2>
+                            <p class="text-muted" style="font-size:1.05rem; line-height:1.9; text-align:justify;">
+                                Opter pour le domaine .bf permet aux entreprises et organisations de montrer leur appartenance au Burkina Faso et de renforcer leur identité numérique locale. Cette extension inspire davantage confiance aux internautes du pays et valorise les initiatives digitales nationales.
+                            </p>
+                        </div>
                     </div>
-                    <div class="template-footer">
-                        <span class="fw-semibold small">Sombre</span>
-                        <span class="badge" style="background:rgba(108,99,255,.1);color:#6C63FF;font-size:.7rem;">Populaire</span>
+                </div>
+                <div class="carousel-item">
+                    <div class="d-flex align-items-center gap-5 p-5" style="min-height:580px;">
+                        <img src="images/WhatsApp Image 2026-03-14 at 14.23.09.jpeg" alt="Pub 2"
+                             style="width:50%; height:500px; object-fit:cover; border-radius:12px; flex-shrink:0;"/>
+                        <div>
+                            <h2 class="fw-bold mb-3" style="color:#1e3a5f; font-size:2.2rem; line-height:1.3;">
+                                 Le domaine .net : La référence des professionnels du numérique
+                            </h2>
+                            <p class="text-muted" style="font-size:1.05rem; line-height:1.9; text-align:justify;">
+                                Initialement destiné aux réseaux informatiques, le .net est aujourd'hui adopté par les entreprises tech, les développeurs et les startups du monde entier. Choisir le .net c'est afficher une image moderne et tournée vers l'innovation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="d-flex align-items-center gap-5 p-5" style="min-height:580px;">
+                        <img src="images/com.png" alt="Pub 3"
+                             style="width:50%; height:500px; object-fit:cover; border-radius:12px; flex-shrink:0;"/>
+                        <div>
+                            <h2 class="fw-bold mb-3" style="color:#1e3a5f; font-size:2.2rem; line-height:1.3;">
+                                 Le domaine .org : L'extension des organisations engagées
+                            </h2>
+                            <p class="text-muted" style="font-size:1.05rem; line-height:1.9; text-align:justify;">
+                                Le .org est l'extension privilégiée des associations, ONG, fondations et organismes à but non lucratif. Il véhicule une image de sérieux, de transparence et d'engagement au service de la communauté.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="d-flex align-items-center gap-5 p-5" style="min-height:580px;">
+                        <img src="images/org.png" alt="Pub 4"
+                             style="width:50%; height:500px; object-fit:cover; border-radius:12px; flex-shrink:0;"/>
+                        <div>
+                            <h2 class="fw-bold mb-3" style="color:#1e3a5f; font-size:2.2rem; line-height:1.3;">
+                               Le domaine .com : L'extension la plus reconnue au monde
+                            </h2>
+                            <p class="text-muted" style="font-size:1.05rem; line-height:1.9; text-align:justify;">
+                                Avec plus de 150 millions de sites enregistrés, le .com reste l'extension la plus utilisée et la plus crédible sur internet. Idéal pour toute entreprise souhaitant asseoir sa présence internationale et inspirer confiance à ses visiteurs.
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Thème Clair -->
-            <div class="col-6 col-md-3">
-                <div class="template-card">
-                    <div class="tpl-preview" style="background:#F4F6FF;">
-                        <div class="tpl-dot" style="background:#6C63FF;"></div>
-                        <div class="tpl-line" style="background:rgba(0,0,0,0.1);"></div>
-                        <div class="tpl-line w-75" style="background:rgba(0,0,0,0.06);"></div>
-                    </div>
-                    <div class="template-footer">
-                        <span class="fw-semibold small">Clair</span>
-                        <span class="badge bg-success bg-opacity-10 text-success" style="font-size:.7rem;">Nouveau</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Thème Dégradé -->
-            <div class="col-6 col-md-3">
-                <div class="template-card">
-                    <div class="tpl-preview" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
-                        <div class="tpl-dot" style="background:rgba(255,255,255,0.88);"></div>
-                        <div class="tpl-line" style="background:rgba(255,255,255,0.2);"></div>
-                        <div class="tpl-line w-75" style="background:rgba(255,255,255,0.1);"></div>
-                    </div>
-                    <div class="template-footer">
-                        <span class="fw-semibold small">Dégradé</span>
-                        <span class="badge" style="background:rgba(108,99,255,.1);color:#6C63FF;font-size:.7rem;">Pro</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Thème Minimal -->
-            <div class="col-6 col-md-3">
-                <div class="template-card">
-                    <div class="tpl-preview" style="background:#FAFAFA;">
-                        <div class="tpl-dot" style="background:#374151;"></div>
-                        <div class="tpl-line" style="background:rgba(0,0,0,0.08);"></div>
-                        <div class="tpl-line w-75" style="background:rgba(0,0,0,0.05);"></div>
-                    </div>
-                    <div class="template-footer">
-                        <span class="fw-semibold small">Minimal</span>
-                        <span class="badge bg-secondary bg-opacity-10 text-secondary" style="font-size:.7rem;">Simple</span>
-                    </div>
-                </div>
-            </div>
+            <!-- Boutons navigation -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselPub" data-bs-slide="prev"
+                    style="width:40px; left:10px;">
+                <span class="carousel-control-prev-icon" style="filter:invert(1) sepia(1) saturate(5) hue-rotate(340deg);"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselPub" data-bs-slide="next"
+                    style="width:40px; right:10px;">
+                <span class="carousel-control-next-icon" style="filter:invert(1) sepia(1) saturate(5) hue-rotate(340deg);"></span>
+            </button>
         </div>
     </div>
 </section>
-
+           
 <!-- 
 SECTION COMMENT ÇA MARCHE-->
 <section class="py-section" id="comment">
@@ -306,32 +365,32 @@ SECTION COMMENT ÇA MARCHE-->
             <div class="col-lg-6">
                 <div class="contact-card p-4 p-lg-5">
                     <form id="formContact" novalidate>
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <label class="form-label small fw-medium text-muted">Prénom</label>
-                                <input type="text" class="form-control" placeholder="Jean" required/>
-                            </div>
-                            <div class="col-sm-6">
-                                <label class="form-label small fw-medium text-muted">Nom</label>
-                                <input type="text" class="form-control" placeholder="Dupont" required/>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-medium text-muted">Email</label>
-                                <input type="email" class="form-control"
-                                       placeholder="jean@exemple.com" required/>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-medium text-muted">Message</label>
-                                <textarea class="form-control" rows="4"
-                                          placeholder="Votre message..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <button type="submit" class="btn btn-primary w-100 py-2">
-                                    Envoyer <i class="bi bi-send ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <label class="form-label small fw-medium text-muted">Prénom</label>
+            <input type="text" name="prenom" class="form-control" placeholder="Jean" required/>
+        </div>
+        <div class="col-sm-6">
+            <label class="form-label small fw-medium text-muted">Nom</label>
+            <input type="text" name="nom" class="form-control" placeholder="Dupont" required/>
+        </div>
+        <div class="col-12">
+            <label class="form-label small fw-medium text-muted">Email</label>
+            <input type="email" name="email" class="form-control"
+                   placeholder="jean@exemple.com" required/>
+        </div>
+        <div class="col-12">
+            <label class="form-label small fw-medium text-muted">Message</label>
+            <textarea name="message" class="form-control" rows="4"
+                      placeholder="Votre message..." required></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100 py-2">
+                Envoyer <i class="bi bi-send ms-1"></i>
+            </button>
+        </div>
+    </div>
+</form>
                 </div>
             </div>
         </div>
@@ -353,18 +412,14 @@ SECTION COMMENT ÇA MARCHE-->
                 </p>
             </div>
             <div class="col-6 col-lg-2 offset-lg-2">
-                <h6 class="fw-bold small text-uppercase text-muted mb-3">Produit</h6>
+                <h6 class="fw-bold small text-uppercase text-muted mb-3"></h6>
                 <ul class="list-unstyled mb-0">
-                    <li class="mb-2"><a href="#fonctionnalites" class="text-muted small text-decoration-none">Fonctionnalités</a></li>
-                    <li class="mb-2"><a href="#templates"       class="text-muted small text-decoration-none">Templates</a></li>
-                    <li class="mb-2"><a href="register.php"     class="text-muted small text-decoration-none">S'inscrire</a></li>
                 </ul>
             </div>
             <div class="col-6 col-lg-2">
                 <h6 class="fw-bold small text-uppercase text-muted mb-3">Compte</h6>
                 <ul class="list-unstyled mb-0">
-                    <li class="mb-2"><a href="login.php"    class="text-muted small text-decoration-none">Connexion</a></li>
-                    <li class="mb-2"><a href="register.php" class="text-muted small text-decoration-none">Inscription</a></li>
+                    <a href="/profilsite/admin/" class="text-muted small text-decoration-none">Administration</a>
                 </ul>
             </div>
         </div>
@@ -376,8 +431,6 @@ SECTION COMMENT ÇA MARCHE-->
     </div>
 </footer>
 
-<!-- Bootstrap JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/main.js"></script>
+
 </body>
 </html>
